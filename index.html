@@ -1,0 +1,470 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Un anno da scartare</title>
+<script src="qrcode.js"></script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: due viste nella stessa pagina. Senza hash = schermo proiettato (banner + 12 pacchi + pannello).
+   Con #casella-N = telefono del partecipante (un pacco grande + pulsante). Look unico: sera di Natale, verde, rosso, oro. */
+:root {
+  --night: #0c3226;
+  --night-2: #0a271e;
+  --red: #b5282f;
+  --red-dk: #8a1a22;
+  --green: #1f6b4a;
+  --green-dk: #154a34;
+  --gold: #e8bb55;
+  --gold-dk: #b98a2a;
+  --cream: #fbf3e0;
+  --ink: #2a1a14;
+  --font-display: "Mountains of Christmas", "Georgia", serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body { position: relative; isolation: isolate; overflow-x: hidden; }
+body {
+  background: var(--night-2);
+  color: var(--cream);
+  font-family: var(--font-body);
+  padding-block: 2rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 50% -10%, #17503c 0%, var(--night) 45%, var(--night-2) 100%); }
+body.locked { overflow: hidden; }
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+main { position: relative; z-index: 1; max-width: 62rem; margin-inline: auto; }
+
+header { text-align: center; display: grid; gap: .6rem; justify-items: center; margin-bottom: 2rem; }
+.garland { width: min(100%, 34rem); height: 34px; }
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 8vw, 4.6rem);
+  line-height: 1;
+  margin: .2rem 0 0;
+  color: var(--gold);
+  text-shadow: 0 2px 0 var(--gold-dk), 0 6px 18px rgba(0,0,0,.35);
+  text-wrap: balance;
+}
+.sub { margin: 0; max-width: 34rem; font-size: 1.05rem; line-height: 1.5; color: var(--cream); opacity: .92; text-wrap: balance; }
+.counter {
+  margin-top: .4rem; padding: .35rem .9rem; border-radius: 999px;
+  border: 1px solid rgba(232,187,85,.5); font-weight: 800; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem 1.4rem; }
+@media (max-width: 780px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 1.3rem 1rem; } }
+@media (max-width: 520px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 1.2rem .9rem; } }
+
+.gift {
+  --c: var(--red); --c2: var(--red-dk);
+  position: relative; display: block; width: 100%; aspect-ratio: 1 / 1.02;
+  border: 0; background: none; padding: 0; cursor: pointer; font: inherit; color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .25s ease;
+  container-type: inline-size;
+}
+div.gift { cursor: default; }
+.gift.g { --c: var(--green); --c2: var(--green-dk); }
+@media (hover: hover) { button.gift:hover { transform: translateY(-4px) rotate(-1deg); } }
+.gift:focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; border-radius: 12px; }
+.box, .lid { position: absolute; left: 0; right: 0; background: linear-gradient(160deg, var(--c), var(--c2)); box-shadow: 0 10px 18px rgba(0,0,0,.35); }
+.box { top: 24%; bottom: 0; border-radius: 4px 4px 10px 10px; }
+.lid { top: 4%; height: 24%; left: -4%; right: -4%; border-radius: 8px; transform-origin: 20% 100%; transition: transform .45s cubic-bezier(.3,1.5,.5,1); box-shadow: 0 4px 8px rgba(0,0,0,.3); z-index: 2; }
+.box::before, .lid::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 17%; transform: translateX(-50%); background: linear-gradient(90deg, var(--gold-dk), var(--gold), var(--gold-dk)); }
+.bow { position: absolute; left: 50%; top: -34%; width: 0; height: 0; z-index: 3; }
+.bow::before, .bow::after { content: ""; position: absolute; top: 0; width: 30px; height: 24px; border: 6px solid var(--gold); width: 15cqw; height: 12cqw; border-width: 3cqw; border-style: solid; border-color: var(--gold); border-radius: 60%; background: transparent; }
+.bow::before { right: -1cqw; transform: rotate(-28deg); }
+.bow::after { left: -1cqw; transform: rotate(28deg); }
+/* il nodo sta dentro il coperchio, così si muove insieme al fiocco quando si apre */
+.knot { position: absolute; left: 50%; top: -34%; width: 14px; height: 14px; width: 7cqw; height: 7cqw; transform: translate(-50%, 15%); background: var(--gold); border-radius: 50%; z-index: 4; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.num {
+  position: absolute; left: 50%; top: 66%; transform: translate(-50%, -50%); z-index: 3;
+  width: 3.1rem; height: 3.1rem; width: clamp(2.4rem, 24cqw, 5rem); height: clamp(2.4rem, 24cqw, 5rem);
+  border-radius: 50%; display: grid; place-items: center;
+  background: var(--cream); color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; font-size: clamp(1.3rem, 13cqw, 2.8rem); line-height: 1;
+  box-shadow: 0 0 0 3px var(--gold), 0 4px 10px rgba(0,0,0,.35);
+  font-variant-numeric: tabular-nums;
+}
+.gift.opened .lid { transform: translate(8%, -22%) rotate(12deg); }
+.gift.opened .num { background: var(--gold); box-shadow: 0 0 0 3px var(--cream), 0 4px 10px rgba(0,0,0,.35); }
+.gift.opened .num::after { content: "\2713"; position: absolute; right: -.2rem; bottom: -.3rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--green); color: var(--cream); font-family: var(--font-body); font-size: .7rem; font-weight: 800; display: grid; place-items: center; }
+.gift.opened .box { filter: saturate(.75) brightness(.92); }
+
+.closing {
+  margin: 3rem auto 0; max-width: 40rem; text-align: center; padding: 1.4rem 1.4rem 1.6rem;
+  border: 2px dashed rgba(232,187,85,.6); border-radius: 14px; background: rgba(0,0,0,.18);
+}
+.eyebrow { margin: 0 0 .3rem; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.closing p:last-child { margin: 0; font-size: 1.15rem; line-height: 1.55; text-wrap: balance; }
+.reset { margin: 1.6rem auto 0; display: flex; justify-content: center; gap: .6rem; }
+.reset button { font: inherit; font-size: .8rem; font-weight: 700; color: var(--cream); opacity: .55; background: none; border: 1px solid rgba(251,243,224,.35); border-radius: 999px; padding: .3rem .9rem; cursor: pointer; }
+.reset button:hover, .reset button:focus-visible { opacity: 1; }
+.status { text-align: center; font-size: .85rem; opacity: .75; margin-top: .8rem; min-height: 1.2em; }
+
+/* Vista telefono */
+.mine { position: relative; z-index: 1; max-width: 26rem; margin-inline: auto; display: grid; gap: 1.2rem; justify-items: center; text-align: center; }
+.mine h1 { font-size: clamp(2.2rem, 11vw, 3rem); }
+.mine .gift { width: min(62vw, 14rem); margin-top: 1.5rem; }
+#mygift { width: 100%; display: grid; justify-items: center; }
+.mine .num { width: 5rem; height: 5rem; font-size: 2.7rem; }
+.mine .lead { margin: 0; font-size: 1.1rem; line-height: 1.5; }
+.open-btn {
+  font: inherit; font-weight: 800; font-size: 1.25rem; width: 100%; padding: 1rem 1.2rem; border-radius: 999px; cursor: pointer;
+  border: 0; background: linear-gradient(180deg, var(--gold), var(--gold-dk)); color: var(--ink);
+  box-shadow: 0 6px 0 #7f5d17, 0 12px 24px rgba(0,0,0,.35);
+}
+.open-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #7f5d17, 0 8px 16px rgba(0,0,0,.35); }
+.open-btn:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+.open-btn[disabled] { background: rgba(251,243,224,.16); color: var(--cream); box-shadow: none; cursor: default; }
+.reveal { width: 100%; background: var(--cream); color: var(--ink); border-radius: 14px; padding: 1.3rem 1.2rem; text-align: left; box-shadow: 0 0 0 3px var(--gold), 0 14px 30px rgba(0,0,0,.4); animation: pop .4s cubic-bezier(.3,1.4,.5,1) both; }
+.reveal[hidden] { display: none; }
+.reveal h2 { font-family: var(--font-display); font-size: 1.9rem; line-height: 1.05; margin: 0 0 .7rem; color: var(--green-dk); text-wrap: balance; }
+.reveal p { margin: 0 0 .6rem; font-size: 1.05rem; line-height: 1.5; }
+.reveal p:last-child { margin-bottom: 0; }
+.note { margin: 0; font-size: .9rem; opacity: .8; }
+
+/* Pannello proiettato */
+.veil { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 2.5rem max(1rem, env(safe-area-inset-right, 0px)) 1.5rem max(1rem, env(safe-area-inset-left, 0px)); background: rgba(5,20,15,.72); backdrop-filter: blur(3px); animation: fade .25s ease both; }
+.veil[hidden] { display: none; }
+.panel {
+  position: relative; width: min(100%, 40rem); max-height: calc(100vh - 4rem); max-height: calc(100dvh - 4rem);
+  display: flex; flex-direction: column;
+  background: var(--cream); color: var(--ink); border-radius: 16px; padding: 0;
+  box-shadow: 0 0 0 4px var(--gold), 0 0 0 8px var(--red), 0 24px 60px rgba(0,0,0,.55);
+  animation: pop .4s cubic-bezier(.3,1.4,.5,1) both;
+}
+.panel:focus { outline: none; }
+.panel .scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; flex: 1 1 auto; padding: 2.4rem 2rem 1.7rem; border-radius: 16px; }
+@media (max-width: 520px) { .panel .scroll { padding: 2.2rem 1.3rem 1.4rem; } }
+.panel .eyebrow { color: var(--red); }
+.panel h2 { font-family: var(--font-display); font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05; margin: 0 0 1rem; color: var(--green-dk); text-wrap: balance; }
+.panel .body { display: grid; gap: .7rem; }
+.panel .body p { margin: 0; font-size: clamp(1.1rem, 2.4vw, 1.4rem); line-height: 1.5; }
+.panel .badge { position: absolute; z-index: 1; top: -1.4rem; left: 50%; transform: translateX(-50%); width: 2.8rem; height: 2.8rem; border-radius: 50%; display: grid; place-items: center; background: var(--red); color: var(--cream); font-family: var(--font-display); font-size: 1.7rem; box-shadow: 0 0 0 3px var(--gold); }
+.panel .row { display: flex; justify-content: center; margin-top: 1.5rem; }
+.btn { font: inherit; font-weight: 800; border-radius: 999px; padding: .6rem 1.4rem; cursor: pointer; border: 2px solid var(--green-dk); background: var(--green-dk); color: var(--cream); }
+.btn:hover { filter: brightness(1.1); }
+.btn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.panel.has-qr { width: min(100%, 58rem); }
+.panel.has-qr .scroll { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr auto; gap: 0 2.2rem; align-items: start; }
+.panel.has-qr .qr { align-self: center; }
+.panel.has-qr .scroll > .row { grid-column: 1 / -1; }
+.qr { margin: 0; display: grid; justify-items: center; gap: .6rem; grid-row: 1 / span 3; grid-column: 2; }
+.qr-code { width: clamp(11rem, 26vw, 17rem); aspect-ratio: 1; background: #fff; border-radius: 12px; padding: .5rem; box-shadow: 0 0 0 3px var(--gold), 0 6px 16px rgba(0,0,0,.18); }
+.qr-code svg { display: block; width: 100%; height: 100%; }
+.qr figcaption { text-align: center; font-weight: 800; font-size: clamp(.95rem, 1.8vw, 1.15rem); color: var(--red); line-height: 1.3; max-width: 17rem; }
+.qr small { display: block; font-weight: 600; font-size: .75rem; color: var(--ink); opacity: .6; word-break: break-all; margin-top: .25rem; }
+@media (max-width: 680px) {
+  .panel.has-qr .scroll { grid-template-columns: 1fr; }
+  .qr { grid-row: auto; grid-column: 1; margin-top: 1.2rem; }
+}
+.surprise-link { display: block; margin-top: 1rem; text-align: center; font-weight: 800; color: var(--cream); background: var(--red); border-radius: 999px; padding: .8rem 1rem; text-decoration: none; }
+.surprise-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes pop { from { opacity: 0; transform: translateY(18px) scale(.9) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) {
+  .gift, .lid { transition: none; }
+  .veil, .panel, .reveal { animation: none; }
+}
+</style>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main id="stage">
+  <header>
+    <svg class="garland" viewBox="0 0 400 34" role="presentation" aria-hidden="true">
+      <path d="M0 6 Q50 34 100 6 T200 6 T300 6 T400 6" fill="none" stroke="#1f6b4a" stroke-width="4"/>
+      <circle cx="50" cy="21" r="6" fill="#b5282f"/><circle cx="150" cy="21" r="6" fill="#e8bb55"/>
+      <circle cx="250" cy="21" r="6" fill="#b5282f"/><circle cx="350" cy="21" r="6" fill="#e8bb55"/>
+    </svg>
+    <h1>Un anno da scartare</h1>
+    <p class="sub">12 caselle per rivivere i momenti più significativi del nostro primo anno in azienda</p>
+    <div class="counter" id="counter" aria-live="polite">0 di 12 scartate</div>
+  </header>
+
+  <ol class="grid" id="grid"></ol>
+
+  <section class="closing" aria-label="Conclusione">
+    <p class="eyebrow">Conclusione</p>
+    <p>Augurio finale e messaggio sul valore delle relazioni e delle esperienze condivise.</p>
+  </section>
+
+  <div class="reset"><button id="reset" type="button">Ricomincia</button></div>
+  <p class="status" id="status" role="status"></p>
+</main>
+
+<section class="mine" id="mine" hidden>
+  <h1>Un anno da scartare</h1>
+  <div id="mygift"></div>
+  <p class="lead" id="mylead"></p>
+  <button class="open-btn" id="openbtn" type="button">Apri la mia casella</button>
+  <p class="note" id="mynote" role="status"></p>
+  <div class="reveal" id="myreveal" hidden></div>
+</section>
+
+<div class="veil" id="veil" hidden>
+  <div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle" tabindex="-1">
+    <div class="badge" id="pnum" aria-hidden="true"></div>
+    <div class="scroll" id="pscroll">
+      <p class="eyebrow" id="peyebrow"></p>
+      <h2 id="ptitle"></h2>
+      <div class="body" id="pbody"></div>
+      <div class="row"><button class="btn" id="close" type="button">Chiudi</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const BOXES = [
+  { t: "Tu di che BU sei?", p: ["La domanda che probabilmente ci hanno fatto tutti il primo giorno.", "Immagine con i nostri nomi e le BU da cui provenivamo."] },
+  { t: "E adesso da dove si comincia?", p: ["Le prime settimane, le tante informazioni da assimilare e le difficoltà iniziali."] },
+  { t: "Il primo cliente non si scorda mai!", p: ["Raccontare brevemente la prima esperienza lavorativa: il progetto, le prime responsabilità e le emozioni del primo contatto con il cliente."] },
+  { t: "Missione: sopravvivere!", p: ["Le difficoltà più comuni del primo periodo, raccontate con ironia."] },
+  { t: "COB moments, nuove conoscenze, mai da soli", p: ["Foto e ricordi degli incontri COB vissuti insieme.", "Ricordi delle persone incontrate durante il percorso, anche al di fuori della propria BU.", "Collaborazione, confronto e supporto."] },
+  { t: "La pausa pranzo ha le sue fazioni!", p: ["Il momento in cui ci dividiamo tra chi sfida i colleghi a biliardino, chi preferisce ping pong o wist e chi coglie l'occasione per pranzare fuori."] },
+  { t: "Fuori dall'ufficio", p: ["Foto di feste aziendali, aperitivi o eventi condivisi."] },
+  { t: "La skill che non sapevo di avere", p: ["Una nuova competenza acquisita."] },
+  { t: "La prima volta che mi hanno chiesto consiglio", p: ["Il momento in cui un collega si è rivolto a noi per un parere o un aiuto.", "Un piccolo segnale di crescita: da persone che avevano bisogno di imparare a persone che possono mettere a disposizione ciò che hanno imparato."] },
+  { t: "Keep calm and accept the challenge!", p: ["Le challenge proposte da manager e partner: occasioni per mettersi alla prova, uscire dalla propria zona di comfort e cogliere opportunità di crescita. Anche se la prima reazione è: «Oddio, che paura!»"] },
+  { t: "Un anno dopo. Piccole grandi conquiste", p: ["Una soddisfazione o un traguardo raggiunto durante l'anno.", "Cosa è cambiato rispetto al nostro ingresso in azienda."] },
+  { t: "La vostra avventura comincia adesso!", p: ["Messaggio speciale di benvenuto per i nuovi arrivati."] }
+];
+
+const $ = id => document.getElementById(id);
+const stage = $("stage"), mine = $("mine"), grid = $("grid"), veil = $("veil"), panel = $("panel");
+const statusEl = $("status");
+
+let db = null, canWrite = true, unsubs = [];
+let opened = new Set(), buttons = [], lastFocus = null;
+
+function giftHTML(i) {
+  return '<span class="box"></span><span class="lid"><span class="bow"></span><span class="knot"></span></span><span class="num">' + (i + 1) + '</span>';
+}
+/* Una casella ogni tre (3, 6, 9, 12) porta a un pacco sorpresa: pacco1.html ... pacco4.html */
+function surpriseOf(i) { return (i + 1) % 3 === 0 ? (i + 1) / 3 : 0; }
+function surpriseURL(k) { return new URL("pacco" + k + ".html", location.href.split("#")[0]).href; }
+function qrSVG(text) {
+  if (typeof qrcode !== "function") return "";
+  const q = qrcode(0, "M"); q.addData(text); q.make();
+  return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+}
+function fillParagraphs(el, list) {
+  el.textContent = "";
+  list.forEach(t => { const p = document.createElement("p"); p.textContent = t; el.appendChild(p); });
+}
+
+/* ---------- Schermo proiettato ---------- */
+buttons = BOXES.map((b, i) => {
+  const li = document.createElement("li");
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "gift" + (i % 2 ? " g" : "");
+  btn.setAttribute("aria-label", "Apri la casella " + (i + 1));
+  btn.innerHTML = giftHTML(i);
+  btn.addEventListener("click", () => {
+    if (opened.has(i)) return showPanel(i);
+    requestOpen(i);
+  });
+  li.appendChild(btn);
+  grid.appendChild(li);
+  return btn;
+});
+
+function refresh() {
+  buttons.forEach((b, i) => b.classList.toggle("opened", opened.has(i)));
+  $("counter").textContent = opened.size + " di 12 scartate";
+}
+function showPanel(i) {
+  if (veil.hidden) lastFocus = document.activeElement;
+  const b = BOXES[i];
+  $("pnum").textContent = i + 1;
+  $("peyebrow").textContent = "Casella " + (i + 1) + " di 12";
+  $("ptitle").textContent = b.t;
+  fillParagraphs($("pbody"), b.p);
+  const k = surpriseOf(i), old = $("pqr");
+  if (old) old.remove();
+  panel.classList.toggle("has-qr", !!k);
+  if (k) {
+    const url = surpriseURL(k);
+    const fig = document.createElement("figure");
+    fig.className = "qr"; fig.id = "pqr";
+    const box = document.createElement("div");
+    box.className = "qr-code"; box.innerHTML = qrSVG(url);
+    const svg = box.querySelector("svg");
+    if (svg) { svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "QR code del pacco sorpresa " + k); }
+    const cap = document.createElement("figcaption");
+    cap.textContent = "Inquadra il QR e apri il pacco sorpresa!";
+    const sm = document.createElement("small"); sm.textContent = url.replace(/^https?:\/\//, "");
+    cap.appendChild(sm);
+    fig.appendChild(box); fig.appendChild(cap);
+    $("pscroll").insertBefore(fig, $("pscroll").querySelector(".row"));
+  }
+  $("pscroll").scrollTop = 0;
+  veil.hidden = false;
+  document.body.classList.add("locked");
+  panel.focus({ preventScroll: true });
+}
+function closePanel() {
+  veil.hidden = true;
+  document.body.classList.remove("locked");
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$("close").addEventListener("click", closePanel);
+veil.addEventListener("click", e => { if (e.target === veil) closePanel(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !veil.hidden) closePanel(); });
+
+function say(msg) { statusEl.textContent = msg || ""; }
+
+async function writeBox(i, open) {
+  await db.doc("boxes/" + (i + 1)).set({ open: open, at: Date.now() });
+}
+async function requestOpen(i) {
+  if (!db) { opened.add(i); refresh(); showPanel(i); return; }
+  try { await writeBox(i, true); say(""); }
+  catch (e) { say("Non riesco a salvare l'apertura della casella " + (i + 1) + "."); }
+}
+
+let confirmReset = false, resetTimer = null;
+$("reset").addEventListener("click", async () => {
+  const btn = $("reset");
+  if (!confirmReset) {
+    confirmReset = true; btn.textContent = "Sicuro? Richiudi tutte le caselle";
+    resetTimer = setTimeout(() => { confirmReset = false; btn.textContent = "Ricomincia"; }, 4000);
+    return;
+  }
+  clearTimeout(resetTimer); confirmReset = false; btn.textContent = "Ricomincia";
+  closePanel();
+  if (!db) { opened = new Set(); refresh(); return; }
+  for (const i of [...opened]) {
+    try { await writeBox(i, false); } catch (e) { say("Non riesco a richiudere tutte le caselle."); break; }
+  }
+});
+
+function startStage() {
+  stage.hidden = false; mine.hidden = true;
+  refresh();
+  if (!db) return;
+  let settled = false;
+  unsubs.push(db.collection("boxes").onSnapshot(snap => {
+    const initial = !settled;
+    if (!snap.metadata.fromCache) settled = true;
+    const next = new Set();
+    snap.docs.forEach(d => {
+      const n = parseInt(d.id, 10), data = d.data();
+      if (data && data.open && n >= 1 && n <= 12) next.add(n - 1);
+    });
+    let fresh = -1;
+    next.forEach(i => { if (!opened.has(i)) fresh = i; });
+    opened = next;
+    refresh();
+    if (!initial && fresh >= 0) showPanel(fresh);
+    if (!next.size && !veil.hidden && !initial) closePanel();
+  }, () => say("Collegamento in tempo reale non disponibile.")));
+}
+
+/* ---------- Telefono ---------- */
+function startPhone(i) {
+  stage.hidden = true; mine.hidden = false;
+  closePanel();
+  const b = BOXES[i];
+  const gift = document.createElement("div");
+  gift.className = "gift" + (i % 2 ? " g" : "");
+  gift.innerHTML = giftHTML(i);
+  $("mygift").textContent = ""; $("mygift").appendChild(gift);
+  $("mylead").textContent = "Sei la casella " + (i + 1) + ". Quando la annunciamo, premi il pulsante.";
+  const btn = $("openbtn"), note = $("mynote"), rev = $("myreveal");
+
+  function paint(isOpen) {
+    gift.classList.toggle("opened", isOpen);
+    btn.disabled = isOpen || !db || !canWrite;
+    btn.textContent = isOpen ? "Casella aperta" : "Apri la mia casella";
+    rev.hidden = !isOpen;
+    if (isOpen) {
+      rev.textContent = "";
+      const h = document.createElement("h2"); h.textContent = b.t; rev.appendChild(h);
+      b.p.forEach(t => { const p = document.createElement("p"); p.textContent = t; rev.appendChild(p); });
+      const k = surpriseOf(i);
+      if (k) {
+        const a = document.createElement("a");
+        a.className = "surprise-link"; a.href = "pacco" + k + ".html";
+        a.textContent = "Apri il pacco sorpresa \u2192";
+        rev.appendChild(a);
+      }
+      note.textContent = "Guarda lo schermo!";
+    } else if (note.textContent === "Guarda lo schermo!") {
+      note.textContent = "";
+    }
+  }
+  paint(false);
+  if (!db) { note.textContent = "Per aprire la casella serve accedere a Claude con il tuo account."; return; }
+  if (!canWrite) { note.textContent = "Il tuo accesso non permette di aprire le caselle. Chiedi a chi presenta."; }
+
+  btn.onclick = async () => {
+    btn.disabled = true; note.textContent = "";
+    try { await writeBox(i, true); }
+    catch (e) { btn.disabled = false; note.textContent = "Non sono riuscito ad aprire la casella. Riprova."; }
+  };
+  unsubs.push(db.doc("boxes/" + (i + 1)).onSnapshot(snap => {
+    const d = snap.exists ? snap.data() : null;
+    paint(!!(d && d.open));
+  }, () => { note.textContent = "Collegamento non disponibile."; }));
+}
+
+/* ---------- Scelta della vista ---------- */
+function route() {
+  unsubs.forEach(f => { try { f(); } catch (e) {} });
+  unsubs = [];
+  const m = /^casella-(\d{1,2})$/.exec(location.hash.slice(1));
+  const n = m ? parseInt(m[1], 10) : 0;
+  if (n >= 1 && n <= 12) startPhone(n - 1); else startStage();
+}
+addEventListener("hashchange", route);
+route();
+(async () => {
+  try {
+    if (window.claude && claude.use) {
+      db = await claude.use("db");
+      try {
+        const u = await claude.use("user");
+        if (u && u.can) { const c = await u.can("data.write"); if (c === false) canWrite = false; }
+      } catch (e) {}
+      route();
+    }
+  } catch (e) {}
+})();
+
+/* Neve */
+(function () {
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = $("snow"), ctx = cv.getContext("2d");
+  let w, h, flakes = [];
+  function size() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  size(); addEventListener("resize", size);
+  for (let i = 0; i < 70; i++) flakes.push({ x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 2.6, v: .3 + Math.random() * .8, d: Math.random() * Math.PI * 2 });
+  (function tick() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "rgba(255,255,255,.8)";
+    flakes.forEach(f => {
+      f.y += f.v; f.d += .01; f.x += Math.sin(f.d) * .4;
+      if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+      if (f.x > w + 5) f.x = -5;
+      if (f.x < -5) f.x = w + 5;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+    });
+    requestAnimationFrame(tick);
+  })();
+})();
+</script>
+
+</body></html>

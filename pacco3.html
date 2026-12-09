@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c3226">
+<title>Pacco sorpresa 3 · Un anno da scartare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pacco.css">
+</head>
+<body data-pacco="3">
+<canvas id="snow" aria-hidden="true"></canvas>
+<main class="mine">
+  <p class="eyebrow" id="eyebrow">Pacco sorpresa 3</p>
+  <h1>Un anno da scartare</h1>
+  <button class="gift" id="gift" type="button" aria-label="Apri il pacco">
+    <span class="box"></span><span class="lid"><span class="bow"></span><span class="knot"></span></span><span class="q" aria-hidden="true">?</span>
+  </button>
+  <p class="lead" id="lead" aria-live="polite">Tocca il pacco per aprirlo</p>
+  <div class="reveal" id="reveal" aria-live="polite" hidden></div>
+  <button class="again" id="again" type="button" hidden>Richiudi e pesca un'altra sorpresa</button>
+</main>
+<script src="pool.js"></script>
+<script src="pacco.js"></script>
+</body>
+</html>
