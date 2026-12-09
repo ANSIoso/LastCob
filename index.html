@@ -247,8 +247,15 @@ function giftHTML(i) {
   return '<span class="box"></span><span class="lid"><span class="bow"></span><span class="knot"></span></span><span class="num">' + (i + 1) + '</span>';
 }
 /* Una casella ogni tre (3, 6, 9, 12) porta a un pacco sorpresa: pacco1.html ... pacco4.html */
+/* Percorsi dei pacchi sorpresa, relativi a index.html (stessa cartella del progetto). */
+const PACCHI = ["./pacco1.html", "./pacco2.html", "./pacco3.html", "./pacco4.html"];
+/* false (consigliato): il QR contiene l'indirizzo completo ricavato da "./paccoN.html" e
+   la pagina in cui si trova index.html, così la fotocamera del telefono lo apre come link.
+   true: il QR contiene il testo "./paccoN.html" così com'è (la fotocamera non lo apre come link). */
+const QR_RELATIVO = false;
 function surpriseOf(i) { return (i + 1) % 3 === 0 ? (i + 1) / 3 : 0; }
-function surpriseURL(k) { return new URL("pacco" + k + ".html", location.href.split("#")[0]).href; }
+function surprisePath(k) { return PACCHI[k - 1]; }
+function surpriseURL(k) { return QR_RELATIVO ? surprisePath(k) : new URL(surprisePath(k), location.href.split("#")[0]).href; }
 function qrSVG(text) {
   if (typeof qrcode !== "function") return "";
   const q = qrcode(0, "M"); q.addData(text); q.make();
@@ -300,7 +307,7 @@ function showPanel(i) {
     if (svg) { svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "QR code del pacco sorpresa " + k); }
     const cap = document.createElement("figcaption");
     cap.textContent = "Inquadra il QR e apri il pacco sorpresa!";
-    const sm = document.createElement("small"); sm.textContent = url.replace(/^https?:\/\//, "");
+    const sm = document.createElement("small"); sm.textContent = surprisePath(k);
     cap.appendChild(sm);
     fig.appendChild(box); fig.appendChild(cap);
     $("pscroll").insertBefore(fig, $("pscroll").querySelector(".row"));
@@ -392,7 +399,7 @@ function startPhone(i) {
       const k = surpriseOf(i);
       if (k) {
         const a = document.createElement("a");
-        a.className = "surprise-link"; a.href = "pacco" + k + ".html";
+        a.className = "surprise-link"; a.href = surprisePath(k);
         a.textContent = "Apri il pacco sorpresa \u2192";
         rev.appendChild(a);
       }
