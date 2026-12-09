@@ -253,7 +253,7 @@ const PACCHI = ["./pacco1.html", "./pacco2.html", "./pacco3.html", "./pacco4.htm
 /* >>> INDIRIZZO DEL SITO SU GITHUB PAGES (con la barra finale) <<<
    I QR useranno sempre questo indirizzo, anche se index.html è aperto dal computer.
    Lascia "" per usare l'indirizzo da cui è aperta la pagina. */
-const SITO = "https://UTENTE.github.io/lastcob/";
+const SITO = "https://ANSIoso.github.io/LastCob/";
 /* false (consigliato): il QR contiene l'indirizzo completo ricavato da "./paccoN.html" e
    la pagina in cui si trova index.html, così la fotocamera del telefono lo apre come link.
    true: il QR contiene il testo "./paccoN.html" così com'è (la fotocamera non lo apre come link). */
@@ -261,9 +261,9 @@ const QR_RELATIVO = false;
 function surpriseOf(i) { return (i + 1) % 3 === 0 ? (i + 1) / 3 : 0; }
 function surprisePath(k) { return PACCHI[k - 1]; }
 function siteBase() {
-  if (SITO && !/UTENTE/.test(SITO)) return SITO.replace(/\/?$/, "/");
+  if (SITO) return SITO.replace(/\/?$/, "/");
   if (/^https?:$/.test(location.protocol)) return location.href.split("#")[0];
-  return null; // pagina aperta da file e SITO non impostato: nessun indirizzo valido per i telefoni
+  return null;
 }
 function surpriseURL(k) {
   if (QR_RELATIVO) return surprisePath(k);
