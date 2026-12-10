@@ -1,25 +1,37 @@
-/* Logica delle pagine pacco1.html ... pacco4.html.
+/* Logica delle pagine pacco1.html ... pacco3.html.
    Il numero del pacco è nell'attributo data-pacco del <body>; il contenuto arriva da pool.js. */
 (function () {
   const $ = id => document.getElementById(id);
   const n = parseInt(document.body.dataset.pacco, 10) || 1;
-  const pool = (window.POOL && window.POOL[n]) || [];
+  const dir = "img/pacco" + n + "/";
+  const pool = ((window.POOL && window.POOL[n]) || []).map(f => dir + f);
   const gift = $("gift"), lead = $("lead"), reveal = $("reveal"), again = $("again");
-  const storeKey = "pacco-" + n + "-ultimo";
-  let last = -1;
-  try { last = parseInt(sessionStorage.getItem(storeKey), 10); if (isNaN(last)) last = -1; } catch (e) {}
+  const storeKey = "pacco-" + n + "-ciclo";
 
   if (n % 2 === 0) gift.classList.add("g");
   $("eyebrow").textContent = "Pacco sorpresa " + n;
 
   // Precarica le immagini così l'apertura è istantanea
-  pool.forEach(item => { if (item.img) { const im = new Image(); im.src = item.img; } });
+  pool.forEach(src => { const im = new Image(); im.src = src; });
 
-  function pick() {
+  // Ciclo: ordine casuale, nessuna immagine si ripete finché non sono uscite tutte.
+  let state = null;
+  try { state = JSON.parse(localStorage.getItem(storeKey)); } catch (e) {}
+  if (!state || !Array.isArray(state.order) || state.order.length !== pool.length) state = { order: [], pos: 0, last: -1 };
+
+  function shuffle(last) {
+    const o = pool.map((_, i) => i);
+    for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+    if (o.length > 1 && o[0] === last) [o[0], o[1]] = [o[1], o[0]];
+    return o;
+  }
+
+  function next() {
     if (!pool.length) return -1;
-    if (pool.length === 1) return 0;
-    let i;
-    do { i = Math.floor(Math.random() * pool.length); } while (i === last);
+    if (state.pos >= state.order.length) { state.order = shuffle(state.last); state.pos = 0; }
+    const i = state.order[state.pos++];
+    state.last = i;
+    try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch (e) {}
     return i;
   }
 
@@ -28,22 +40,14 @@
     reveal.classList.remove("has-img");
     if (i < 0) {
       const p = document.createElement("p");
-      p.textContent = "Questo pacco è ancora vuoto: aggiungi frasi o immagini in pool.js.";
+      p.textContent = "Questo pacco è ancora vuoto: aggiungi le immagini in " + dir + " e in pool.js.";
       reveal.appendChild(p);
     } else {
-      const item = pool[i];
-      if (item.img) {
-        reveal.classList.add("has-img");
-        const im = document.createElement("img");
-        im.src = item.img; im.alt = item.alt || "";
-        im.onerror = () => { im.replaceWith(Object.assign(document.createElement("p"), { textContent: "Immagine non trovata: " + item.img })); };
-        reveal.appendChild(im);
-      }
-      if (item.testo) {
-        const p = document.createElement("p");
-        p.textContent = item.testo;
-        reveal.appendChild(p);
-      }
+      reveal.classList.add("has-img");
+      const im = document.createElement("img");
+      im.src = pool[i]; im.alt = "Sorpresa del pacco " + n;
+      im.onerror = () => { im.replaceWith(Object.assign(document.createElement("p"), { textContent: "Immagine non trovata: " + pool[i] })); };
+      reveal.appendChild(im);
     }
     // riavvia l'animazione di comparsa
     reveal.hidden = true; void reveal.offsetWidth; reveal.hidden = false;
@@ -51,9 +55,7 @@
 
   function open() {
     if (gift.classList.contains("opened")) return;
-    const i = pick();
-    last = i;
-    try { sessionStorage.setItem(storeKey, String(i)); } catch (e) {}
+    const i = next();
     gift.classList.add("opened");
     gift.setAttribute("aria-label", "Pacco aperto");
     lead.textContent = "Ecco la tua sorpresa!";

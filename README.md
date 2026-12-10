@@ -2,10 +2,11 @@
 
 Sito statico per GitHub Pages.
 
-- `index.html`: lo schermo da proiettare, con 12 caselle. Le caselle 3, 6, 9 e 12, quando si aprono, mostrano un QR code che porta a un pacco sorpresa.
-- `pacco1.html` … `pacco4.html`: le pagine raggiunte dai QR (casella 3 → pacco1, 6 → pacco2, 9 → pacco3, 12 → pacco4). Ogni pagina ha un solo pacco: quando si apre, mostra a caso una frase o un'immagine.
-- `pool.js`: **qui si modificano le frasi e le immagini** di ogni pacco (le istruzioni sono in cima al file).
-- `img/`: le immagini dei pacchi. Quelle già presenti sono segnaposto da sostituire con le vostre foto.
+- `index.html`: lo schermo da proiettare, con 12 caselle. Le caselle 5, 9 e 10, quando si aprono, mostrano un QR code che porta a un pacco sorpresa.
+- `img/casella1.svg`, `img/casella12.svg`: le immagini fisse delle caselle 1 e 12, mostrate nello stesso punto del QR. Per cambiarle sostituite i file (o cambiate i percorsi in `IMMAGINI_FISSE` dentro `index.html`).
+- `pacco1.html` … `pacco3.html`: le pagine raggiunte dai QR (casella 5 → pacco1, 9 → pacco2, 10 → pacco3). Ogni pagina ha un solo pacco: a ogni apertura mostra l'immagine successiva della sua cartella (ordine casuale, senza ripetizioni finché non sono uscite tutte).
+- `img/pacco1/`, `img/pacco2/`, `img/pacco3/`: le immagini di ciascun pacco. Quelle già presenti sono segnaposto da sostituire con le vostre foto.
+- `pool.js`: **qui si elencano i nomi dei file** di ogni cartella (le istruzioni sono in cima al file).
 - `pacco.css`, `pacco.js`, `qrcode.js`: stile, logica e generatore dei QR (non serve toccarli).
 
 ## Pubblicazione

@@ -159,6 +159,9 @@ div.gift { cursor: default; }
 .qr-code { width: clamp(11rem, 26vw, 17rem); aspect-ratio: 1; background: #fff; border-radius: 12px; padding: .5rem; box-shadow: 0 0 0 3px var(--gold), 0 6px 16px rgba(0,0,0,.18); }
 .qr-code.qr-missing { display: grid; place-items: center; text-align: center; padding: 1rem; font-weight: 700; font-size: .95rem; color: var(--red); background: #fff6f0; }
 .qr-code svg { display: block; width: 100%; height: 100%; }
+.qr-code.fixed-img { aspect-ratio: auto; padding: 0; overflow: hidden; }
+.qr-code.fixed-img img { display: block; width: 100%; height: auto; max-height: 60vh; object-fit: contain; }
+img.fixed-img { display: block; width: 100%; height: auto; margin-top: 1rem; border-radius: 12px; box-shadow: 0 0 0 3px var(--gold); }
 .qr figcaption { text-align: center; font-weight: 800; font-size: clamp(.95rem, 1.8vw, 1.15rem); color: var(--red); line-height: 1.3; max-width: 17rem; }
 .qr small { display: block; font-weight: 600; font-size: .75rem; color: var(--ink); opacity: .6; word-break: break-all; margin-top: .25rem; }
 @media (max-width: 680px) {
@@ -225,16 +228,16 @@ div.gift { cursor: default; }
 const BOXES = [
   { t: "Tu di che BU sei?", p: ["La domanda che probabilmente ci hanno fatto tutti il primo giorno.", "Immagine con i nostri nomi e le BU da cui provenivamo."] },
   { t: "E adesso da dove si comincia?", p: ["Le prime settimane, le tante informazioni da assimilare e le difficoltà iniziali."] },
-  { t: "Il primo cliente non si scorda mai!", p: ["Raccontare brevemente la prima esperienza lavorativa: il progetto, le prime responsabilità e le emozioni del primo contatto con il cliente."] },
-  { t: "Missione: sopravvivere!", p: ["Le difficoltà più comuni del primo periodo, raccontate con ironia."] },
+  { t: "La pausa pranzo ha le sue fazioni!", p: ["La grande verità aziendale: si può collaborare su tutto, ma sulla pausa pranzo si formano identità fortissime."] },
+  { t: "Missione: sopravvivere!", p: ["All'inizio tutto può sembrare oscuro e complicato, tra acronimi, corsi e l'inizio dei primi progetti.", "Il kit di sopravvivenza è formato da: curiosità, colleghi pronti a salvarti e il coraggio di dire «non ho capito, me lo rispieghi?»"] },
   { t: "COB moments, nuove conoscenze, mai da soli", p: ["Foto e ricordi degli incontri COB vissuti insieme.", "Ricordi delle persone incontrate durante il percorso, anche al di fuori della propria BU.", "Collaborazione, confronto e supporto."] },
-  { t: "La pausa pranzo ha le sue fazioni!", p: ["Il momento in cui ci dividiamo tra chi sfida i colleghi a biliardino, chi preferisce ping pong o wist e chi coglie l'occasione per pranzare fuori."] },
-  { t: "Fuori dall'ufficio", p: ["Foto di feste aziendali, aperitivi o eventi condivisi."] },
-  { t: "La skill che non sapevo di avere", p: ["Una nuova competenza acquisita."] },
-  { t: "La prima volta che mi hanno chiesto consiglio", p: ["Il momento in cui un collega si è rivolto a noi per un parere o un aiuto.", "Un piccolo segnale di crescita: da persone che avevano bisogno di imparare a persone che possono mettere a disposizione ciò che hanno imparato."] },
+  { t: "Il primo cliente non si scorda mai!", p: ["Uno dei momenti più importanti del nostro primo anno: la prima esperienza lavorativa con un cliente."] },
+  { t: "La skill che non sapevo di avere", p: ["Ogni nuova attività può trasformarsi in un'occasione per imparare e scoprire qualcosa di sé."] },
+  { t: "La prima volta che mi hanno chiesto consiglio", p: ["Quando non sei più soltanto tu a imparare dagli altri, ma anche gli altri iniziano a imparare da te."] },
   { t: "Keep calm and accept the challenge!", p: ["Le challenge proposte da manager e partner: occasioni per mettersi alla prova, uscire dalla propria zona di comfort e cogliere opportunità di crescita. Anche se la prima reazione è: «Oddio, che paura!»"] },
+  { t: "Fuori dall'ufficio", p: ["Foto di feste aziendali, aperitivi o eventi condivisi."] },
   { t: "Un anno dopo. Piccole grandi conquiste", p: ["Una soddisfazione o un traguardo raggiunto durante l'anno.", "Cosa è cambiato rispetto al nostro ingresso in azienda."] },
-  { t: "La vostra avventura comincia adesso!", p: ["Messaggio speciale di benvenuto per i nuovi arrivati."] }
+  { t: "La vostra avventura comincia adesso!", p: ["Il primo anno non deve essere perfetto per essere speciale: saranno le esperienze inaspettate, le persone che incontrerete e le piccole vittorie quotidiane a renderlo indimenticabile.", "Affrontate ogni novità con curiosità, mettetevi in gioco e, soprattutto, godetevi il viaggio!"] }
 ];
 
 const $ = id => document.getElementById(id);
@@ -247,9 +250,13 @@ let opened = new Set(), buttons = [], lastFocus = null;
 function giftHTML(i) {
   return '<span class="box"></span><span class="lid"><span class="bow"></span><span class="knot"></span></span><span class="num">' + (i + 1) + '</span>';
 }
-/* Una casella ogni tre (3, 6, 9, 12) porta a un pacco sorpresa: pacco1.html ... pacco4.html */
+/* Le caselle 5, 9 e 10 portano a un pacco sorpresa: pacco1.html, pacco2.html, pacco3.html */
 /* Percorsi dei pacchi sorpresa, relativi a index.html (stessa cartella del progetto). */
-const PACCHI = ["./pacco1.html", "./pacco2.html", "./pacco3.html", "./pacco4.html"];
+const PACCHI = ["./pacco1.html", "./pacco2.html", "./pacco3.html"];
+/* casella -> numero del pacco */
+const CASELLE_PACCO = { 5: 1, 9: 2, 10: 3 };
+/* Immagini fisse mostrate al posto del QR: casella -> file (sostituite i file in img/ con le vostre immagini) */
+const IMMAGINI_FISSE = { 1: "img/casella1.svg", 12: "img/casella12.svg" };
 /* >>> INDIRIZZO DEL SITO SU GITHUB PAGES (con la barra finale) <<<
    I QR useranno sempre questo indirizzo, anche se index.html è aperto dal computer.
    Lascia "" per usare l'indirizzo da cui è aperta la pagina. */
@@ -258,7 +265,7 @@ const SITO = "https://ANSIoso.github.io/LastCob/";
    la pagina in cui si trova index.html, così la fotocamera del telefono lo apre come link.
    true: il QR contiene il testo "./paccoN.html" così com'è (la fotocamera non lo apre come link). */
 const QR_RELATIVO = false;
-function surpriseOf(i) { return (i + 1) % 3 === 0 ? (i + 1) / 3 : 0; }
+function surpriseOf(i) { return CASELLE_PACCO[i + 1] || 0; }
 function surprisePath(k) { return PACCHI[k - 1]; }
 function siteBase() {
   if (SITO) return SITO.replace(/\/?$/, "/");
@@ -310,7 +317,19 @@ function showPanel(i) {
   fillParagraphs($("pbody"), b.p);
   const k = surpriseOf(i), old = $("pqr");
   if (old) old.remove();
-  panel.classList.toggle("has-qr", !!k);
+  const fixed = IMMAGINI_FISSE[i + 1];
+  panel.classList.toggle("has-qr", !!(k || fixed));
+  if (!k && fixed) {
+    const fig = document.createElement("figure");
+    fig.className = "qr"; fig.id = "pqr";
+    const box = document.createElement("div");
+    box.className = "qr-code fixed-img";
+    const im = document.createElement("img");
+    im.src = fixed; im.alt = b.t;
+    box.appendChild(im);
+    fig.appendChild(box);
+    $("pscroll").insertBefore(fig, $("pscroll").querySelector(".row"));
+  }
   if (k) {
     const url = surpriseURL(k);
     const fig = document.createElement("figure");
@@ -412,6 +431,8 @@ function startPhone(i) {
       rev.textContent = "";
       const h = document.createElement("h2"); h.textContent = b.t; rev.appendChild(h);
       b.p.forEach(t => { const p = document.createElement("p"); p.textContent = t; rev.appendChild(p); });
+      const fixed = IMMAGINI_FISSE[i + 1];
+      if (fixed) { const im = document.createElement("img"); im.className = "fixed-img"; im.src = fixed; im.alt = b.t; rev.appendChild(im); }
       const k = surpriseOf(i);
       if (k) {
         const a = document.createElement("a");
