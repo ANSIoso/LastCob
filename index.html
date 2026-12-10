@@ -102,6 +102,11 @@ div.gift { cursor: default; }
 }
 .eyebrow { margin: 0 0 .3rem; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 .closing p:last-child { margin: 0; font-size: 1.15rem; line-height: 1.55; text-wrap: balance; }
+.music { position: fixed; z-index: 5; top: max(12px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); display: inline-flex; align-items: center; gap: .45rem; font: inherit; font-weight: 800; font-size: .9rem; color: var(--night-2); background: var(--gold); border: 0; border-radius: 999px; padding: .5rem 1rem; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+.music:hover { background: #f1cb6e; }
+.music:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+.music[aria-pressed="true"] { background: var(--red); color: var(--cream); }
+.music .ico { font-size: 1.05rem; line-height: 1; }
 .reset { margin: 1.6rem auto 0; display: flex; justify-content: center; gap: .6rem; }
 .reset button { font: inherit; font-size: .8rem; font-weight: 700; color: var(--cream); opacity: .55; background: none; border: 1px solid rgba(251,243,224,.35); border-radius: 999px; padding: .3rem .9rem; cursor: pointer; }
 .reset button:hover, .reset button:focus-visible { opacity: 1; }
@@ -181,6 +186,8 @@ img.fixed-img { display: block; width: 100%; height: auto; margin-top: 1rem; bor
 <canvas id="snow" aria-hidden="true"></canvas>
 
 <main id="stage">
+  <button class="music" id="music" type="button" aria-pressed="false"><span class="ico" aria-hidden="true">&#9654;</span><span id="musiclabel">Musica</span></button>
+  <audio id="bgm" src="audio/musica.mp3" loop preload="none"></audio>
   <header>
     <svg class="garland" viewBox="0 0 400 34" role="presentation" aria-hidden="true">
       <path d="M0 6 Q50 34 100 6 T200 6 T300 6 T400 6" fill="none" stroke="#1f6b4a" stroke-width="4"/>
@@ -362,6 +369,22 @@ veil.addEventListener("click", e => { if (e.target === veil) closePanel(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !veil.hidden) closePanel(); });
 
 function say(msg) { statusEl.textContent = msg || ""; }
+
+/* Musica di sottofondo: file audio/musica.mp3 (vedi README) */
+(function () {
+  const btn = $("music"), audio = $("bgm"), ico = btn.querySelector(".ico"), label = $("musiclabel");
+  function paint(on) {
+    btn.setAttribute("aria-pressed", String(on));
+    ico.innerHTML = on ? "&#10074;&#10074;" : "&#9654;";
+    label.textContent = on ? "Pausa" : "Musica";
+  }
+  btn.addEventListener("click", () => {
+    if (audio.paused) {
+      audio.play().then(() => paint(true)).catch(() => { paint(false); say("Musica non trovata: aggiungi il file audio/musica.mp3."); });
+    } else { audio.pause(); paint(false); }
+  });
+  audio.addEventListener("error", () => { paint(false); say("Musica non trovata: aggiungi il file audio/musica.mp3."); });
+})();
 
 async function writeBox(i, open) {
   await db.doc("boxes/" + (i + 1)).set({ open: open, at: Date.now() });
