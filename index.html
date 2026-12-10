@@ -40,7 +40,8 @@ body.locked { overflow: hidden; }
 main { position: relative; z-index: 1; max-width: 62rem; margin-inline: auto; }
 
 header { text-align: center; display: grid; gap: .6rem; justify-items: center; margin-bottom: 2rem; }
-.garland { width: min(100%, 34rem); height: 34px; }
+.garland { position: absolute; top: -2rem; left: 50%; width: 100vw; height: 40px; transform: translateX(-50%); pointer-events: none; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='40' viewBox='0 0 200 40'><path d='M0 3 Q50 37 100 3 Q150 37 200 3' fill='none' stroke='%231f6b4a' stroke-width='4' stroke-linecap='round'/><circle cx='50' cy='29' r='7' fill='%23b5282f'/><circle cx='150' cy='29' r='7' fill='%23e8bb55'/></svg>") repeat-x center top / auto 40px; }
+header { padding-top: 1.6rem; }
 h1 {
   font-family: var(--font-display);
   font-size: clamp(2.6rem, 8vw, 4.6rem);
@@ -189,11 +190,7 @@ img.fixed-img { display: block; width: 100%; height: auto; margin-top: 1rem; bor
   <button class="music" id="music" type="button" aria-pressed="false"><span class="ico" aria-hidden="true">&#9654;</span><span id="musiclabel">Musica</span></button>
   <audio id="bgm" src="audio/musica.mp3" loop preload="none"></audio>
   <header>
-    <svg class="garland" viewBox="0 0 400 34" role="presentation" aria-hidden="true">
-      <path d="M0 6 Q50 34 100 6 T200 6 T300 6 T400 6" fill="none" stroke="#1f6b4a" stroke-width="4"/>
-      <circle cx="50" cy="21" r="6" fill="#b5282f"/><circle cx="150" cy="21" r="6" fill="#e8bb55"/>
-      <circle cx="250" cy="21" r="6" fill="#b5282f"/><circle cx="350" cy="21" r="6" fill="#e8bb55"/>
-    </svg>
+    <div class="garland" aria-hidden="true"></div>
     <h1>Un anno da scartare</h1>
     <p class="sub">12 caselle per rivivere i momenti più significativi del nostro primo anno in azienda</p>
     <div class="counter" id="counter" aria-live="polite">0 di 12 scartate</div>
@@ -349,8 +346,6 @@ function showPanel(i) {
     if (svg) { svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "QR code del pacco sorpresa " + k); }
     const cap = document.createElement("figcaption");
     cap.textContent = "Inquadra il QR e apri il pacco sorpresa!";
-    const sm = document.createElement("small"); sm.textContent = surprisePath(k);
-    cap.appendChild(sm);
     fig.appendChild(box); fig.appendChild(cap);
     $("pscroll").insertBefore(fig, $("pscroll").querySelector(".row"));
   }
