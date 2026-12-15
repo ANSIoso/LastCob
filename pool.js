@@ -23,8 +23,10 @@
 
 window.POOL = {
   1: [
-    "albero.svg",
-    "stella.svg"
+    "3gnpa99566apui1jfpujfrqq02-0-0.jpg",
+    "9r4e1nbqo06m078q6cvav2kfuc-0-0.jpeg",
+    "qb67nm3tncno4s9ql73a24kdh1-0-0.jpg",
+    "sf87v74fd2i8sb6t9qsif65qas-0-0.jpeg"
   ],
   2: [
     "cioccolata.svg",
